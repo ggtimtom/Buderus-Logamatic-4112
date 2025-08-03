@@ -8,6 +8,6 @@ Pin 14 = GND
 Pin 5  = RxD
 
 ESP8255:
-Wire Bridge from Reset to D0
+Wire Bridge from Reset to D0,
 D7 ESP to Pin 5 SubD
 
