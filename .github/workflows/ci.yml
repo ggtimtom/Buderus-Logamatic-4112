@@ -8,23 +8,26 @@ on:
 
 jobs:
   build:
-    name: Build (${{ matrix.platform }} - ${{ matrix.framework }})
+    name: Build (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: esp32
+          - name: ESP32 (ESP-IDF)
+            platform: esp32
             board: esp32dev
             framework: esp-idf
             rx_pin: GPIO16
-          - platform: esp32
+          - name: ESP32 (Arduino)
+            platform: esp32
             board: esp32dev
             framework: arduino
             rx_pin: GPIO16
-          - platform: esp8266
+          - name: ESP8266
+            platform: esp8266
             board: d1_mini
-            framework: arduino
+            framework: ""
             rx_pin: GPIO13
 
     steps:
@@ -47,8 +50,12 @@ jobs:
 
           ${{ matrix.platform }}:
             board: ${{ matrix.board }}
-            framework:
-              type: ${{ matrix.framework }}
+          EOF
+          if [ -n "${{ matrix.framework }}" ]; then
+            echo "  framework:" >> test.yaml
+            echo "    type: ${{ matrix.framework }}" >> test.yaml
+          fi
+          cat << 'EOF' >> test.yaml
 
           logger:
             baud_rate: 0
