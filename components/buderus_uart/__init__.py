@@ -6,9 +6,13 @@ from esphome.const import (
     UNIT_CELSIUS,
     UNIT_PERCENT,
     DEVICE_CLASS_TEMPERATURE,
+    DEVICE_CLASS_PROBLEM,
+    DEVICE_CLASS_RUNNING,
     STATE_CLASS_MEASUREMENT,
+    ENTITY_CATEGORY_DIAGNOSTIC,
 )
 
+CODEOWNERS = ["@ggtimtom"]
 DEPENDENCIES = ["uart"]
 AUTO_LOAD = ["sensor", "binary_sensor", "text_sensor"]
 
@@ -17,14 +21,17 @@ BuderusComponent = buderus_ns.class_("BuderusComponent", cg.PollingComponent, ua
 
 TEMP_SENSORS = [
     "hk0_vorlauf_soll", "hk0_vorlauf_ist",
-    "hk0_kennlinie_plus10", "hk0_kennlinie_null", "hk0_kennlinie_minus10",
     "hk1_vorlauf_soll", "hk1_vorlauf_ist",
-    "hk1_kennlinie_plus10", "hk1_kennlinie_null", "hk1_kennlinie_minus10",
     "ww_soll", "ww_ist",
     "kessel_anlagenvorlauf_soll", "kessel_anlagenvorlauf_ist",
     "kessel_sollwert", "kessel_istwert",
     "solar_speicher_sensor", "solar_speicher_mitte", "solar_kollektor_temp",
     "aussentemperatur", "ged_aussentemperatur",
+]
+
+DIAG_TEMP_SENSORS = [
+    "hk0_kennlinie_plus10", "hk0_kennlinie_null", "hk0_kennlinie_minus10",
+    "hk1_kennlinie_plus10", "hk1_kennlinie_null", "hk1_kennlinie_minus10",
 ]
 
 PERCENT_SENSORS = [
@@ -38,18 +45,19 @@ BINARY_SENSORS = [
     "hk0_automatik", "hk0_ww_vorrang", "hk0_sommer", "hk0_tag",
     "hk1_automatik", "hk1_ww_vorrang", "hk1_sommer", "hk1_tag",
     "ww_automatik", "ww_desinfektion", "ww_nachladung", "ww_ferien",
-    "ww_fehler_desinfektion", "ww_fehler_fuehler", "ww_fehler_ww_bleibt_kalt", "ww_fehler_anode",
-    "ww_laden", "ww_manuell", "ww_nachladen", "ww_ausschaltoptimierung",
-    "ww_einschaltoptimierung", "ww_tag", "ww_warm", "ww_vorrang",
-    "ww_ladepumpe", "ww_zirkulationspumpe", "ww_absenkung_solar",
+    "ww_manuell", "ww_nachladen", "ww_ausschaltoptimierung",
+    "ww_einschaltoptimierung", "ww_tag", "ww_warm", "ww_vorrang", "ww_absenkung_solar",
+]
+
+RUNNING_BINARY_SENSORS = ["ww_laden", "ww_ladepumpe", "ww_zirkulationspumpe"]
+PROBLEM_BINARY_SENSORS = [
+    "ww_fehler_desinfektion", "ww_fehler_fuehler",
+    "ww_fehler_ww_bleibt_kalt", "ww_fehler_anode",
 ]
 
 TEXT_SENSORS = [
-    "hk0_schalter",
-    "hk1_schalter",
-    "ww_schalter",
-    "solar_umschaltventil",
-    "solar_speicher1_status",
+    "hk0_schalter", "hk1_schalter", "ww_schalter",
+    "solar_umschaltventil", "solar_speicher1_status",
 ]
 
 CONFIG_SCHEMA = (
@@ -66,6 +74,15 @@ CONFIG_SCHEMA = (
         },
         **{
             cv.Optional(k): sensor.sensor_schema(
+                unit_of_measurement=UNIT_CELSIUS,
+                accuracy_decimals=0,
+                device_class=DEVICE_CLASS_TEMPERATURE,
+                entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+            )
+            for k in DIAG_TEMP_SENSORS
+        },
+        **{
+            cv.Optional(k): sensor.sensor_schema(
                 unit_of_measurement=UNIT_PERCENT,
                 accuracy_decimals=0,
                 state_class=STATE_CLASS_MEASUREMENT,
@@ -73,6 +90,17 @@ CONFIG_SCHEMA = (
             for k in PERCENT_SENSORS
         },
         **{cv.Optional(k): binary_sensor.binary_sensor_schema() for k in BINARY_SENSORS},
+        **{
+            cv.Optional(k): binary_sensor.binary_sensor_schema(device_class=DEVICE_CLASS_RUNNING)
+            for k in RUNNING_BINARY_SENSORS
+        },
+        **{
+            cv.Optional(k): binary_sensor.binary_sensor_schema(
+                device_class=DEVICE_CLASS_PROBLEM,
+                entity_category=ENTITY_CATEGORY_DIAGNOSTIC,
+            )
+            for k in PROBLEM_BINARY_SENSORS
+        },
         **{cv.Optional(k): text_sensor.text_sensor_schema() for k in TEXT_SENSORS},
     })
     .extend(cv.polling_component_schema("5s"))
@@ -84,12 +112,12 @@ async def to_code(config):
     await cg.register_component(var, config)
     await uart.register_uart_device(var, config)
 
-    for k in TEMP_SENSORS + PERCENT_SENSORS:
+    for k in TEMP_SENSORS + DIAG_TEMP_SENSORS + PERCENT_SENSORS:
         if k in config:
             sens = await sensor.new_sensor(config[k])
             cg.add(getattr(var, f"set_{k}_sensor")(sens))
 
-    for k in BINARY_SENSORS:
+    for k in BINARY_SENSORS + RUNNING_BINARY_SENSORS + PROBLEM_BINARY_SENSORS:
         if k in config:
             bs = await binary_sensor.new_binary_sensor(config[k])
             cg.add(getattr(var, f"set_{k}_sensor")(bs))
