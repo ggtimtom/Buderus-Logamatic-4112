@@ -1,0 +1,81 @@
+name: ESPHome CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }} - ${{ matrix.framework }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: esp32
+            board: esp32dev
+            framework: esp-idf
+            rx_pin: GPIO16
+          - platform: esp32
+            board: esp32dev
+            framework: arduino
+            rx_pin: GPIO16
+          - platform: esp8266
+            board: d1_mini
+            framework: arduino
+            rx_pin: GPIO13
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ESPHome
+        run: pip install esphome
+
+      - name: Create test configuration
+        run: |
+          cat << 'EOF' > test.yaml
+          esphome:
+            name: test-buderus
+
+          ${{ matrix.platform }}:
+            board: ${{ matrix.board }}
+            framework:
+              type: ${{ matrix.framework }}
+
+          logger:
+            baud_rate: 0
+
+          uart:
+            id: buderus_bus
+            rx_pin: ${{ matrix.rx_pin }}
+            baud_rate: 1200
+
+          external_components:
+            - source:
+                type: local
+                path: components
+
+          buderus_uart:
+            uart_id: buderus_bus
+            kessel_istwert:
+              name: "Kessel Istwert"
+            ww_ist:
+              name: "Warmwasser Ist"
+            ww_laden:
+              name: "Warmwasser Laden"
+            ww_fehler_fuehler:
+              name: "Fehler Fuehler"
+            hk0_schalter:
+              name: "Heizkreis 0 Schalter"
+          EOF
+
+      - name: Compile ESPHome firmware
+        run: esphome compile test.yaml
