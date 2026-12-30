@@ -7,13 +7,14 @@ An ESP32 collect the data from the Diagnosis Port of the Logamatic 4112 and send
 <img width="522" height="797" alt="buderus1" src="https://github.com/user-attachments/assets/a8848dd7-31cd-4079-b939-9c03d6c8eec1" />
 
 
-Sub-D 15pol. 
+## 🔌 Hardware Wiring (15-Pin Sub-D Diagnostic Port)
 
-Pin 14 = GND
+| Sub-D Pin (15-pol.) | Signal | ESP32 Pin | Notes |
+| :--- | :--- | :--- | :--- |
+| **Pin 1** | **Power (+5.5V)** | `VIN` / `5V` | Power supply for ESP32 |
+| **Pin 5** | **TxD** (Boiler → ESP) | `GPIO16` (`RX`) | Data stream (1200 baud) |
+| **Pin 14** | **GND** | `GND` | Common ground |
 
-Pin 5  = RxD
-
-Pin 1  = Power 5,5V
 
 ## ⚠️ Hardware Note & Help Wanted
 
@@ -36,7 +37,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/ggtimtom/Buderus-Logamatic-4112
-      ref: main
+      ref: v1.0.0
     components: [ buderus_uart ]
     refresh: 0s
 
@@ -146,7 +147,7 @@ buderus_uart:
   ww_fehler_anode:
     name: "Störung Schutzanode"
 
-    # --- Heizkreis 1 ---
+  # --- Heizkreis 1 ---
   hk1_automatik:
     name: "Heizkreis 1 Automatik"
   hk1_ww_vorrang:
