@@ -6,6 +6,13 @@ An ESP32 collect the data from the Diagnosis Port of the Logamatic 4112 and send
 
 <img width="522" height="797" alt="buderus1" src="https://github.com/user-attachments/assets/a8848dd7-31cd-4079-b939-9c03d6c8eec1" />
 
+## ⚠️ Safety & Liability Disclaimer
+
+**USE AT YOUR OWN RISK!** This is an unofficial community project and is not affiliated with or endorsed by Buderus / Bosch Thermotechnik.
+
+* **Mains Voltage & Heating Safety:** Disconnect the heating system from main power (230V/400V) before opening the controller housing or wiring the diagnostic port.
+* **5V vs. 3.3V Logic Levels:** The 15-pin diagnostic port operates at **5V TTL** levels, whereas ESP32 GPIO pins are only **3.3V tolerant**. Always use a bidirectional **5V ↔ 3.3V logic level shifter** (plus a 1 kΩ series resistor on TX) to avoid damaging the microcontroller or the boiler controller.
+* **No Warranty:** Provided "AS IS" under the MIT License without any warranty or liability for hardware damage, voided warranties, or heating failures.
 
 ## 🔌 Hardware Wiring (15-Pin Sub-D Diagnostic Port)
 
@@ -173,11 +180,5 @@ buderus_uart:
   hk1_kennlinie_minus10:
     name: "Heizkreis 1 Kennlinie -10 °C"
 ```
-## ⚠️ Safety & Liability Disclaimer
 
-**USE AT YOUR OWN RISK!** This is an unofficial community project and is not affiliated with or endorsed by Buderus / Bosch Thermotechnik.
-
-* **Mains Voltage & Heating Safety:** Disconnect the heating system from main power (230V/400V) before opening the controller housing or wiring the diagnostic port.
-* **5V vs. 3.3V Logic Levels:** The 15-pin diagnostic port operates at **5V TTL** levels, whereas ESP32 GPIO pins are only **3.3V tolerant**. Always use a bidirectional **5V ↔ 3.3V logic level shifter** (plus a 1 kΩ series resistor on TX) to avoid damaging the microcontroller or the boiler controller.
-* **No Warranty:** Provided "AS IS" under the MIT License without any warranty or liability for hardware damage, voided warranties, or heating failures.
 
