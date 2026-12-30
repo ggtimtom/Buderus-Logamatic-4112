@@ -6,8 +6,9 @@ An ESP32 collect the data from the Diagnosis Port of the Logamatic 4112 and send
 <img width="1152" height="2048" alt="buderus1" src="https://github.com/user-attachments/assets/6400c2f0-1d03-4a43-8a20-5066df9b3350" />
 
 Sub-D 15pol. 
-Pin 14 = GND
-Pin 5  = RxD
+
+Pin 14 = GND,
+Pin 5  = RxD,
 Pin 1  = Power 5,5V
 
 ```yaml
