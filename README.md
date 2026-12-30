@@ -15,6 +15,13 @@ Pin 5  = RxD
 
 Pin 1  = Power 5,5V
 
+## 🔍 Help Wanted: Hardware Reverse Engineering
+
+I am looking for a **defective Buderus Logamatic 400 / 4000** controller (or high-resolution **PCB photos** of the main board / central module) to fully trace and document the pinout and circuitry of the **15-pin Sub-D diagnostic port** (especially the `TX` / `RX` lines and logic levels).
+
+If you have a broken unit you would like to donate/sell, or detailed photos of the PCB around the 15-pin connector, please open an **Issue** in this repository. Any help is greatly appreciated!
+
+
 ```yaml
 uart:
   id: buderus_bus
