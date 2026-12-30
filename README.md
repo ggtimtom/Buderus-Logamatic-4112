@@ -3,7 +3,7 @@ Connection to Buderus Logamatic 4112 over ESPHome to Homeassistant
 
 An ESP32 collect the data from the Diagnosis Port of the Logamatic 4112 and send the data to ESPhome.
 
-<img width="1152" height="2048" alt="buderus1" src="https://github.com/user-attachments/assets/6400c2f0-1d03-4a43-8a20-5066df9b3350" />
+<img width="552" height="1048" alt="buderus1" src="https://github.com/user-attachments/assets/6400c2f0-1d03-4a43-8a20-5066df9b3350" />
 
 Sub-D 15pol. 
 
