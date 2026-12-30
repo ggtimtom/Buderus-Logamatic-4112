@@ -15,11 +15,14 @@ Pin 5  = RxD
 
 Pin 1  = Power 5,5V
 
-## 🔍 Help Wanted: Hardware Reverse Engineering
+## ⚠️ Hardware Note & Help Wanted
 
-I am looking for a **defective Buderus Logamatic 400 / 4000** controller (or high-resolution **PCB photos** of the main board / central module) to fully trace and document the pinout and circuitry of the **15-pin Sub-D diagnostic port** (especially the `TX` / `RX` lines and logic levels).
+**Warning:** In my setup, the ESP is connected **directly** to the 15-pin Sub-D diagnostic port **without a level shifter or bus adapter**. While this has been working reliably for years in my installation, it is likely not electrically compliant (5V vs. 3.3V logic levels) and may risk damaging your microcontroller or heating controller. **Use at your own risk!**
 
-If you have a broken unit you would like to donate/sell, or detailed photos of the PCB around the 15-pin connector, please open an **Issue** in this repository. Any help is greatly appreciated!
+Therefore, **I am looking for help:**
+I am searching for a **defective Buderus Logamatic 4000 / 4112** controller (or high-resolution **PCB photos** of the main board / central module) to properly trace and understand the circuitry and exact pinout of the **15-pin Sub-D diagnostic port** (especially the `TX` / `RX` lines and voltage levels).
+
+If you have a broken unit you would like to donate or sell, or detailed photos of the PCB around the 15-pin connector, please open an **Issue** in this repository. Any help is greatly appreciated!
 
 
 ```yaml
