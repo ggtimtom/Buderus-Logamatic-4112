@@ -6,11 +6,6 @@ namespace buderus_uart {
 
 static const char *const TAG = "buderus_uart";
 
-void BuderusComponent::dump_config() {
-  ESP_LOGCONFIG(TAG, "Buderus UART Monitor (1200 Baud):");
-  this->check_uart_settings(1200);
-}
-
 int BuderusComponent::readline_(uint8_t readch) {
   if (readch == 0x82 && this->pos_ > 1 && this->buffer_[this->pos_ - 1] == 0xAF) {
     int rpos = this->pos_;
