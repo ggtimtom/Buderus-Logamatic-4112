@@ -8,6 +8,7 @@ Pin 14 = GND
 Pin 5  = RxD
 Pin 1  = Power 5,5V
 
+```yaml
 uart:
   id: buderus_bus
   rx_pin: GPIO16
@@ -153,5 +154,5 @@ buderus_uart:
     name: "Heizkreis 1 Kennlinie 0 °C"
   hk1_kennlinie_minus10:
     name: "Heizkreis 1 Kennlinie -10 °C"
-
+```
 
