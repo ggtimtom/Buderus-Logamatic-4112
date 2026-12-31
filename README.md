@@ -181,8 +181,14 @@ buderus_uart:
     name: "Heizkreis 1 Kennlinie -10 °C"
 ```
 
+## 🙏 Credits & Acknowledgements
+
+This ESPHome component is based on the reverse-engineering and protocol analysis work of:
 
 https://github.com/GernotAlthammer/buderus_ecomatic4000#home-assistant-integration
 https://github.com/knxuf/buderus/blob/master/12264_Buderus.py
+https://github.com/flyingflo/logamatic
+https://github.com/baetzst/logamatic-mqtt
+https://www.holzleitner.com/el/buderus-monitor/index-de.html
 
 
