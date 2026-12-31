@@ -92,7 +92,7 @@ void BuderusComponent::parse_line_() {
       this->hk0_ein_opt_ = b[2];
       this->hk0_aus_opt_ = b[3];
       this->hk0_pumpe_ = b[4];
-      this->hk0_stellglied_ = b[5];
+      this->hk0_stellglied_ = static_cast<int>(round(b[5] / 2.55f)); // Vorher: b[5];
       if (b[6] & 32) this->hk0_schalter_ = "Aus";
       if (b[6] & 64) this->hk0_schalter_ = "Hand";
       if (b[6] & 128) this->hk0_schalter_ = "Auto";
@@ -114,7 +114,7 @@ void BuderusComponent::parse_line_() {
       this->hk1_ein_opt_ = b[2];
       this->hk1_aus_opt_ = b[3];
       this->hk1_pumpe_ = b[4];
-      this->hk1_stellglied_ = b[5];
+      this->hk1_stellglied_ = static_cast<int>(round(b[5] / 2.55f)); // Vorher: b[5];
       if (b[6] & 32) this->hk1_schalter_ = "Aus";
       if (b[6] & 64) this->hk1_schalter_ = "Hand";
       if (b[6] & 128) this->hk1_schalter_ = "Auto";
