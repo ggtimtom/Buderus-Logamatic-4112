@@ -183,3 +183,6 @@ buderus_uart:
 
 
 https://github.com/GernotAlthammer/buderus_ecomatic4000#home-assistant-integration
+https://github.com/knxuf/buderus/blob/master/12264_Buderus.py
+
+
